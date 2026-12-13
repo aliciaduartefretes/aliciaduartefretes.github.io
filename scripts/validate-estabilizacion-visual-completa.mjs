@@ -14,7 +14,7 @@ const ui = read("assets/js/nalvi-ui.js");
 const route = read("assets/js/nalvi-general-route-ui.js");
 const bodyIndex = html.indexOf("<body");
 const criticalStyleIndex = html.indexOf("nalvi-boot-critical");
-const designSystemIndex = html.indexOf("assets/css/nalvi-design-system.css?v=NALVI-VISUAL-STABLE-1");
+const designSystemIndex = html.indexOf("assets/css/nalvi-design-system.css?");
 
 assert(html.includes('data-nalvi-boot="booting"'), "El documento no nace en BOOTING.");
 assert(html.includes('<body aria-busy="true">'), "El body no comunica el estado inicial ocupado.");
@@ -22,11 +22,11 @@ assert(criticalStyleIndex > 0 && criticalStyleIndex < designSystemIndex && desig
 assert(html.includes('id="nalviBoot"'), "Falta la superficie mínima de arranque NALVI.");
 assert(html.includes('body>:not(#nalviBoot){visibility:hidden!important}'), "La UI heredada puede pintarse antes del CSS externo.");
 assert(css.includes('body > :not(#nalviBoot)') && css.includes("visibility: hidden !important"), "El Design System no preserva BOOTING.");
-assert(html.includes('<div class="hero-art" hidden aria-hidden="true">'), "El hero heredado es pintable desde el HTML inicial.");
-assert(ui.indexOf("removeLegacyHomeHero();") < ui.indexOf("markApplicationReady();"), "El hero se retira después de READY.");
+assert(!html.includes('<div class="hero-art"'), "El hero heredado sigue en el HTML inicial.");
 assert(ui.includes('dataset.nalviBoot = "ready"'), "No existe transición a READY.");
 assert(ui.includes("boot.remove();") && ui.includes('document.body.removeAttribute("aria-busy")'), "El loader o su espacio pueden permanecer después de READY.");
-assert(ui.includes("Promise.race([waitForMinimumIdentity(), wait(1600)])"), "El arranque no tiene límite breve.");
+assert(!/waitForMinimumIdentity|nalvi:auth-known|nalvi:role-known/.test(ui), "La interfaz pública espera la sesión o el rol.");
+assert(!/^import[^\n]*www\.gstatic\.com\/firebasejs/m.test(html), "Firebase retrasa DOMContentLoaded.");
 assert(ui.includes("removeLegacyAcademicPromotion") && ui.includes("removePublicDictionarySources"), "Falta la limpieza de promoción o bibliografía pública.");
 assert(!html.includes('<div class="dictionary-source">'), "La bibliografía sigue en el HTML público del diccionario.");
 assert(!html.includes("Entrada del diccionario Ñe'ẽryru."), "El fallback público aún expone la obra bibliográfica.");
@@ -51,7 +51,7 @@ console.log(JSON.stringify({
   boot: ["BOOTING", "READY"],
   criticalBootIsInline: true,
   legacyHomeHiddenDuringBoot: true,
-  aliHeroRemovedBeforeReady: true,
+  legacyHeroOmitted: true,
   aliAcademicPromotionRemoved: true,
   publicDictionaryBibliographyRemoved: true,
   internalKnowledgeBasePreserved: true,

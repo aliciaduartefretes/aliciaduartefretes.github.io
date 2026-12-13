@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "NALVI-DS-1.2-PUBLIC-COPY";
+  const VERSION = "NALVI-DS-1.3-PUBLIC-STARTUP";
   if (window.NALVI_DESIGN_SYSTEM?.version === VERSION) return;
 
   const BOOT_COPY = Object.freeze({
@@ -97,9 +97,6 @@
   const DICTIONARY_EMPTY_STATES = new Set(Object.values(DICTIONARY_COPY).map(copy => copy.empty));
   let bootState = "BOOTING";
 
-  const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
-  const nextFrame = () => new Promise(resolve => requestAnimationFrame(() => resolve()));
-
   function currentInterfaceLanguage() {
     const selected = document.querySelector("#headerLang, #lang")?.value;
     const candidate = selected || document.documentElement.lang || "es";
@@ -111,10 +108,6 @@
     const language = currentInterfaceLanguage();
     if (copy) copy.textContent = BOOT_COPY[language];
     document.querySelector("#nalviBoot")?.setAttribute("aria-label", BOOT_COPY[language]);
-  }
-
-  function removeLegacyHomeHero() {
-    document.querySelector("#home .hero-art")?.remove();
   }
 
   function removeLegacyAcademicPromotion(root = document) {
@@ -191,28 +184,6 @@
     });
   }
 
-  function waitForSignal(eventName, snapshotName, timeout) {
-    if (window[snapshotName]) return Promise.resolve(window[snapshotName]);
-    return new Promise(resolve => {
-      let settled = false;
-      const finish = value => {
-        if (settled) return;
-        settled = true;
-        window.removeEventListener(eventName, onSignal);
-        resolve(value || null);
-      };
-      const onSignal = event => finish(event.detail);
-      window.addEventListener(eventName, onSignal, { once: true });
-      setTimeout(() => finish(window[snapshotName] || null), timeout);
-    });
-  }
-
-  async function waitForMinimumIdentity() {
-    const authSnapshot = await waitForSignal("nalvi:auth-known", "NALVI_AUTH_SNAPSHOT", 850);
-    if (!authSnapshot?.signedIn || authSnapshot.anonymous) return;
-    await waitForSignal("nalvi:role-known", "NALVI_ROLE_SNAPSHOT", 900);
-  }
-
   function markApplicationReady() {
     if (bootState === "READY") return;
     bootState = "READY";
@@ -225,16 +196,6 @@
       boot.remove();
     }
     window.dispatchEvent(new CustomEvent("nalvi:ready", { detail: { state: bootState } }));
-  }
-
-  async function stabilizeInitialRender() {
-    updateBootCopy();
-    removeLegacyHomeHero();
-    stabilizePublicSurface();
-    await nextFrame();
-    await Promise.race([waitForMinimumIdentity(), wait(1600)]);
-    await nextFrame();
-    markApplicationReady();
   }
 
   function syncNavigationAccessibility() {
@@ -273,7 +234,7 @@
 
   function install() {
     document.body.dataset.designSystem = VERSION;
-    removeLegacyHomeHero();
+    updateBootCopy();
     stabilizePublicSurface();
     installDictionaryLocalization();
     syncNavigationAccessibility();
@@ -303,14 +264,7 @@
     }
 
     document.addEventListener("kuaa:activity-rendered", event => enhanceActivity(event.target));
-    stabilizeInitialRender().catch(error => {
-      console.error("NALVI_BOOT", error);
-      markApplicationReady();
-    });
   }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install, { once: true });
-  else install();
 
   window.NALVI_DESIGN_SYSTEM = Object.freeze({
     version: VERSION,
@@ -325,7 +279,7 @@
   });
 
   window.NALVI_BOOT = Object.freeze({
-    version: "NALVI-BOOT-2-VISUAL-STABLE",
+    version: "NALVI-BOOT-3",
     get state() { return bootState; },
     audit: () => ({
       state: bootState,
@@ -337,4 +291,18 @@
       firebaseRulesChanged: false
     })
   });
+
+  function startPublicInterface() {
+    try {
+      install();
+    } catch (error) {
+      console.error("NALVI_BOOT", error);
+    } finally {
+      markApplicationReady();
+    }
+  }
+
+  // Firebase loads through dynamic imports and does not gate DOMContentLoaded.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startPublicInterface, { once: true });
+  else startPublicInterface();
 })();

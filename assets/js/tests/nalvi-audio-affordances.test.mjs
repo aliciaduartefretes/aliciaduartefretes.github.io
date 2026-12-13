@@ -27,7 +27,7 @@ test("los controles públicos muestran solo un icono y ocultan datos internos", 
   assert.doesNotMatch(script, /data-audio-label/);
   assert.doesNotMatch(script, /textContent\s*=\s*recording\.(?:audioId|audioPath|file|source)/);
   assert.match(ui, /\^Fuente\\s\+Ñe\['’\]ẽryru/);
-  assert.match(index, /nalvi-ui\.js\?v=NALVI-UI-2/);
+  assert.match(index, /nalvi-ui\.js\?v=NALVI-UI-\d+/);
 });
 
 test("la página carga las affordances después del registro autorizado", () => {

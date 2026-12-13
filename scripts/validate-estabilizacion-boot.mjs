@@ -14,21 +14,20 @@ const ui = read("assets/js/nalvi-ui.js");
 const route = read("assets/js/nalvi-general-route-ui.js");
 const bodyIndex = html.indexOf("<body");
 const criticalStyleIndex = html.indexOf("nalvi-boot-critical");
-const designSystemIndex = html.indexOf("assets/css/nalvi-design-system.css?v=NALVI-VISUAL-STABLE-1");
+const designSystemIndex = html.indexOf("assets/css/nalvi-design-system.css?");
 
 assert(html.includes('data-nalvi-boot="booting"'), "El documento no nace en BOOTING.");
 assert(criticalStyleIndex > 0 && criticalStyleIndex < designSystemIndex && designSystemIndex < bodyIndex, "La protección crítica y el Design System no cargan antes del body.");
 assert(html.includes('<body aria-busy="true">'), "El body no comunica BOOTING.");
 assert(html.includes('id="nalviBoot"'), "Falta la superficie mínima de arranque NALVI.");
 assert(css.includes('body > :not(#nalviBoot)') && css.includes("visibility: hidden !important"), "La UI heredada puede pintarse durante BOOTING.");
-assert(html.includes('<div class="hero-art" hidden aria-hidden="true">'), "El hero heredado puede pintarse desde el HTML inicial.");
-assert(ui.indexOf("removeLegacyHomeHero();") < ui.indexOf("markApplicationReady();"), "El hero se retira después de READY.");
+assert(!html.includes('<div class="hero-art"'), "El hero heredado sigue en el HTML inicial.");
 assert(ui.includes('dataset.nalviBoot = "ready"'), "No existe transición a READY.");
 assert(ui.includes("boot.remove();") && ui.includes('document.body.removeAttribute("aria-busy")'), "El loader no se retira por completo al llegar a READY.");
 assert(ui.includes("removeLegacyAcademicPromotion") && ui.includes("removePublicDictionarySources"), "Falta la limpieza académica visual.");
 assert(!html.includes('<div class="dictionary-source">'), "La bibliografía continúa en la UI pública.");
-assert(ui.includes("Promise.race([waitForMinimumIdentity(), wait(1600)])"), "El arranque no tiene límite breve.");
-assert(ui.includes("waitForSignal(\"nalvi:role-known\"") && html.includes("nalvi:role-known"), "No se contempla el rol mínimo.");
+assert(!/waitForMinimumIdentity|nalvi:auth-known|nalvi:role-known/.test(ui), "La interfaz pública espera la sesión o el rol.");
+assert(!/^import[^\n]*www\.gstatic\.com\/firebasejs/m.test(html), "Firebase retrasa DOMContentLoaded.");
 assert(html.includes("NALVI_AUTH_SNAPSHOT") && html.includes("NALVI_ROLE_SNAPSHOT"), "Falta señalización de sesión o rol.");
 assert(!html.includes('href="/icons/apple-touch-icon.png"'), "Permanece una ruta local de icono inexistente.");
 assert(html.includes('rel="apple-touch-icon" href="/icons/icon-192.png"'), "El icono Apple no reutiliza el activo existente.");
@@ -47,7 +46,7 @@ console.log(JSON.stringify({
   boot: ["BOOTING", "READY"],
   designSystemBeforeBody: true,
   legacyHomeHiddenDuringBoot: true,
-  aliHeroRemovedBeforeReady: true,
+  legacyHeroOmitted: true,
   languages: ["es", "en", "pt", "fr", "it", "de"],
   secondaryAcademicQueriesBlockBoot: false,
   firebaseRulesChanged: false,
