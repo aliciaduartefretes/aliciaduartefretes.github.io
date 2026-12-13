@@ -147,6 +147,7 @@ function executeTwoIncorrectAnswersInGeneralUi() {
     }
   });
   elements.set("#lessonBody", lessonBody);
+  elements.set("#nalviExerciseRetry", makeElement());
   elements.set("#lessonProgress", makeElement());
   elements.set("#lessonLabel", makeElement());
 
@@ -227,7 +228,7 @@ function executeTwoIncorrectAnswersInGeneralUi() {
     const check = elements.get("#check");
     assert.equal(check?.disabled, false, "La selección no habilitó la comprobación.");
     assert.equal(typeof check?.onclick, "function", "El botón de comprobación no recibió su interacción real.");
-    check.onclick();
+    check.onclick(new Event("click"));
   };
   flow.render();
   const before = flow.snapshot();

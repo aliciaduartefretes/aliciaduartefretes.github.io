@@ -19,6 +19,7 @@ test("the initial document stays compact and defers the heavy 3D engine", () => 
 
 test("general lessons recover if an intervention never replaces the hidden answer button", () => {
   assert.match(index, /lesson_watchdog_recovered/);
-  assert.match(index, /document\.body\.contains\(button\)/);
-  assert.match(index, /restartGeneralPractice\(sourceIndex\)/);
+  assert.match(index, /exerciseStage!=="reinforcement-loading"/);
+  assert.match(index, /exerciseStage="reinforcement-timeout"/);
+  assert.match(index, /\$\("#nalviExerciseRetry"\)\.onclick=\(\)=>\{\s*if\(phase!=="quiz"\)return;\s*renderQuiz\(\)/);
 });

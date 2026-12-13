@@ -10,7 +10,7 @@ import { detectAnswerLeakage, selectFirstValidCandidate, validateCatalogActivity
 import { ACTIVITY_TYPES, catalogAudit } from "../../activity-catalog/nalvi-activity-catalog.mjs?v=NALVI-CATALOG-3";
 import "./nalvi-activity-catalog-renderer.mjs?v=NALVI-CATALOG-RENDERER-6";
 
-const VERSION = "NALVI-TUTOR-CLIENT-CATALOG-14";
+const VERSION = "NALVI-TUTOR-CLIENT-CATALOG-16";
 // Stable regression marker: scoring feedback is shown before any network result.
 const IMMEDIATE_LOCAL_FEEDBACK = true;
 const HISTORY_KEY = "nalvi.tutor.history.v2";
@@ -29,6 +29,16 @@ const activeRequests = new WeakMap();
 const activeSequences = new WeakMap();
 const renderedActivityIds = new Set();
 let sessionHistory = [];
+function markExerciseStage(target, stage) {
+  if (target.dataset.exerciseStage) target.dataset.exerciseStage = stage;
+}
+
+function cancelForTarget(target) {
+  if (!target) return;
+  activeRequests.delete(target);
+  activeSequences.delete(target);
+}
+
 const COPY = Object.freeze({
   es: { wrong: "No del todo. Seguimos y lo practicaremos de otra forma.", loading: "Preparando otra forma de practicar…", complete: "Bien. Ahora seguiremos comprobando lo aprendido.", example: "Observa este ejemplo", deferred: "Guardamos este concepto para repasarlo más tarde.", recovery: "No pudimos preparar el refuerzo, pero tu lección no se perdió.", retry: "Reintentar esta pregunta", continuePractice: "Continuar con otro ejercicio", reference: "Referencia para soporte", match: "Relaciona cada expresión con su significado.", matchInstruction: "Une las expresiones que corresponden.", recall: "Responde sin opciones.", recallContext: "Recuerda el concepto que practicamos." },
   en: { wrong: "Not quite. Keep going; we’ll practise it another way.", loading: "Preparing another way to practise…", complete: "Good. We’ll keep checking what you learned.", example: "Study this example", deferred: "We saved this concept for a later review.", recovery: "We could not prepare the extra practice, but your lesson was not lost.", retry: "Try this question again", continuePractice: "Continue with another exercise", reference: "Support reference", match: "Match each expression with its meaning.", matchInstruction: "Connect the expressions that belong together.", recall: "Answer without options.", recallContext: "Recall the concept you practised." },
@@ -888,11 +898,11 @@ function rememberRecoveryFailure(activity, error) {
 }
 
 function recoveryState(target, language, detail, error) {
-  activeRequests.delete(target);
-  activeSequences.delete(target);
+  cancelForTarget(target);
   const copy = COPY[language] || COPY.es;
   const activity = detail?.activity || {};
   const diagnostic = rememberRecoveryFailure(activity, error);
+  markExerciseStage(target, "reinforcement-error");
   target.innerHTML = `<section class="kuaa-activity nalvi-tutor-recovery" aria-live="polite"><div class="feedback no"><b>${escapeHtml(copy.recovery)}</b></div><div class="quiz-actions"><button class="btn" type="button" data-nalvi-tutor-retry>${escapeHtml(copy.retry)}</button><button class="mini-btn" type="button" data-nalvi-tutor-continue>${escapeHtml(copy.continuePractice)}</button></div><small>${escapeHtml(copy.reference)}: <b>${escapeHtml(diagnostic.reference)}</b></small></section>`;
   target.querySelector("[data-nalvi-tutor-retry]")?.addEventListener("click", () => {
     window.dispatchEvent(new CustomEvent("nalvi:retry-objective-practice", { detail: { courseId: "general", sourceActivityId: String(activity.id || "") } }));
@@ -910,6 +920,7 @@ function scrollToActivity(target) {
 
 function renderPassiveExample(target, state, activity, index) {
   const copy = COPY[state.language] || COPY.es;
+  markExerciseStage(target, "reinforcement-example");
   target.innerHTML = `<section class="kuaa-activity nalvi-tutor-example" aria-live="polite"><small class="kuaa-activity-kicker"><span class="kuaa-activity-mark" aria-hidden="true"></span>${escapeHtml(copy.example)}</small><h3>${escapeHtml(activity.instruction || copy.example)}</h3><p>${escapeHtml(activity.explanation || "")}</p></section>`;
   scrollToActivity(target);
   setTimeout(() => {
@@ -964,6 +975,7 @@ function renderSequenceActivity(target, state, index) {
     return false;
   }
   target.dataset.nalviActiveActivityId = String(activity.id || "");
+  markExerciseStage(target, independentRetest ? "retest" : "reinforcement-question");
   target.dataset.nalviActiveActivityFingerprint = String(activity.fingerprint || createActivityFingerprint(activity, { uiLocale: state.language }));
   if (activity.id) {
     renderedActivityIds.add(String(activity.id));
@@ -976,9 +988,9 @@ function renderSequenceActivity(target, state, index) {
 }
 
 function finishSequence(target, state, activity) {
-  activeSequences.delete(target);
   delete target.dataset.nalviActiveActivityId;
   delete target.dataset.nalviActiveActivityFingerprint;
+  markExerciseStage(target, "reinforcement-complete");
   updateStrategyEffectiveness(state.plan.strategy?.primaryStrategy, true);
   const copy = COPY[state.language] || COPY.es;
   const excludedActivityIds = [...new Set([state.sourceActivityId, ...(state.plan.activities || []).map(item => item.id)].filter(Boolean))];
@@ -988,10 +1000,14 @@ function finishSequence(target, state, activity) {
     sourceActivityId: state.sourceActivityId || "", completionIsMastery: false,
     independentRetestRequired: !state.spacedRetest, spacedRetestCompleted: Boolean(state.spacedRetest)
   } }));
-  setTimeout(() => window.dispatchEvent(new CustomEvent("nalvi:resume-objective-practice", { detail: { courseId: "general", planId: state.plan.planId,
-    conceptId: activity?.conceptId || activity?.conceptIds?.[0] || state.plan.conceptId, sourceActivityId: state.sourceActivityId || "",
-    completionIsMastery: false, excludedActivityIds,
-    independentRetestRequired: !state.spacedRetest, spacedRetestCompleted: Boolean(state.spacedRetest) } })), 600);
+  setTimeout(() => {
+    if (activeSequences.get(target) !== state) return;
+    activeSequences.delete(target);
+    window.dispatchEvent(new CustomEvent("nalvi:resume-objective-practice", { detail: { courseId: "general", planId: state.plan.planId,
+      conceptId: activity?.conceptId || activity?.conceptIds?.[0] || state.plan.conceptId, sourceActivityId: state.sourceActivityId || "",
+      completionIsMastery: false, excludedActivityIds,
+      independentRetestRequired: !state.spacedRetest, spacedRetestCompleted: Boolean(state.spacedRetest) } }));
+  }, 600);
 }
 
 function approvedOptions(activity, language) {
@@ -1158,6 +1174,7 @@ async function handleIncorrect(detail, target) {
   const requestState = { id: `${Date.now()}-${Math.random()}` };
   activeSequences.delete(target);
   activeRequests.set(target, requestState);
+  markExerciseStage(target, "reinforcement-loading");
   try {
     shortFeedback(target, language, (COPY[language] || COPY.es).wrong);
     const contextPromise = buildContext(detail).then(
@@ -1239,10 +1256,15 @@ async function handleIncorrect(detail, target) {
     }
     if (context.attemptNumber > 4) {
       remember(context, response.adaptiveInterventionPlan);
+      markExerciseStage(target, "reinforcement-complete");
       target.innerHTML = `<div class="feedback no nalvi-tutor-feedback" aria-live="polite">${escapeHtml((COPY[context.uiLocale] || COPY.es).deferred)}</div>`;
-      setTimeout(() => window.dispatchEvent(new CustomEvent("nalvi:resume-objective-practice", { detail: { courseId: "general", planId: response.adaptiveInterventionPlan.planId,
-        conceptId: context.conceptId, completionIsMastery: false, excludedActivityIds: [context.activity.id].filter(Boolean), independentRetestRequired: true,
-        markWeak: true, reviewDue: true } })), 900);
+      setTimeout(() => {
+        if (activeRequests.get(target) !== requestState) return;
+        activeRequests.delete(target);
+        window.dispatchEvent(new CustomEvent("nalvi:resume-objective-practice", { detail: { courseId: "general", planId: response.adaptiveInterventionPlan.planId,
+          conceptId: context.conceptId, completionIsMastery: false, excludedActivityIds: [context.activity.id].filter(Boolean), independentRetestRequired: true,
+          markWeak: true, reviewDue: true } }));
+      }, 900);
       return;
     }
     remember(context, response.adaptiveInterventionPlan);
@@ -1262,7 +1284,14 @@ function continueSequence(detail, target) {
   if (!state || !activity.adaptivePlanId || activity.adaptivePlanId !== state.plan.planId) return false;
   if (detail.result?.correct !== true) { updateStrategyEffectiveness(state.plan.strategy?.primaryStrategy, false); return false; }
   const next = Number(activity.adaptivePlanIndex ?? state.index) + 1;
-  setTimeout(() => next < state.plan.activities.length ? renderSequenceActivity(target, state, next) : finishSequence(target, state, activity), 420);
+  setTimeout(() => {
+    if (activeSequences.get(target) !== state) return;
+    if (next >= state.plan.activities.length) {
+      finishSequence(target, state, activity);
+    } else if (!renderSequenceActivity(target, state, next)) {
+      recoveryState(target, state.language, detail, new Error("NALVI_TUTOR_NEXT_ACTIVITY_RENDER_FAILED"));
+    }
+  }, 420);
   return true;
 }
 
@@ -1287,6 +1316,7 @@ window.NALVI_INTERVENTION = Object.freeze({
     return value ? { sourceActivityId: value.sourceActivityId, bridgeCount: value.bridgeFingerprints.length, minimumBridgeActivities: value.minimumBridgeActivities } : null;
   },
   consumeDueRetest,
+  cancelForTarget,
   consumePendingRetestAtBoundary: targetSelector => consumeDueRetest(targetSelector, { force: true }),
   getRecoveryDiagnostics: () => {
     try { return JSON.parse(localStorage.getItem(RECOVERY_DIAGNOSTIC_KEY) || "[]"); }

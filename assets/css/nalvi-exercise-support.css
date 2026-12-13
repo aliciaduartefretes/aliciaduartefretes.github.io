@@ -1,0 +1,61 @@
+.nalvi-exercise-support {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+#lessonBody[data-exercise-stage] + .nalvi-exercise-support {
+  display: flex;
+}
+
+#nalviExerciseRetry {
+  display: none;
+}
+
+#lessonBody:is(
+  [data-exercise-stage="check-error"],
+  [data-exercise-stage="next-error"],
+  [data-exercise-stage="reinforcement-question"],
+  [data-exercise-stage="retest"],
+  [data-exercise-stage="reinforcement-loading"],
+  [data-exercise-stage="reinforcement-timeout"]
+) + .nalvi-exercise-support #nalviExerciseRetry {
+  display: inline-flex;
+}
+
+.nalvi-exercise-report {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  border: 1px solid var(--line, #dfd7ed);
+  border-radius: 1rem;
+  background: #fff;
+  color: #28243c;
+}
+
+.nalvi-exercise-report::backdrop {
+  background: rgb(34 27 55 / .55);
+}
+
+.nalvi-exercise-report textarea {
+  width: 100%;
+  padding: .75rem;
+  border: 1px solid var(--line, #dfd7ed);
+  border-radius: .75rem;
+  font: inherit;
+  resize: vertical;
+}
+
+.nalvi-exercise-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+#nalviExerciseReportStatus:empty {
+  display: none;
+}

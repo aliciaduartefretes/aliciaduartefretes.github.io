@@ -62,12 +62,13 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <script>
-    window.GCA_BUILD="GCA-91";
+    window.GCA_BUILD="GCA-92";
     if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(items=>items.forEach(item=>item.unregister())).catch(()=>{});}
     if("caches" in window){caches.keys().then(keys=>Promise.all(keys.map(key=>caches.delete(key)))).catch(()=>{});}
   </script>
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/nalvi-exercise-support.css?v=1">
   <title>Aprender guaraní online | Cursos y clases en NALVI</title>
   <script type="application/ld+json">
   {
@@ -594,7 +595,7 @@ footer{padding:28px 15px 110px}footer>br,footer #buildVersion{display:none!impor
   <section id="policeLesson" class="hide"><div class="shell lesson-wrap"><div class="lesson-top"><button class="back" id="policeBack">←</button><div class="progress"><i id="policeProgress"></i></div><span class="lesson-label" id="policeLessonLabel"></span></div><div class="lesson-card" id="policeLessonBody"></div></div></section>
   <section id="medicalCourse" class="hide"><div class="shell"><div class="course-back"><button data-med-back>← Volver a todos los cursos</button></div><div class="police-hero medical-hero"><div><span class="tag">🩺 COMUNICACIÓN CLÍNICA</span><h2>Guaraní para estudiantes de Medicina</h2><p>Aprende a recibir, escuchar, interrogar y orientar al paciente con respeto, claridad y sensibilidad cultural.</p><div class="course-card-stats"><span>📚 Formación clínica progresiva</span><span>🧭 12 módulos</span><span>🇵🇾 Contexto clínico paraguayo</span><span id="medicalAuthorBadge" class="author-mode hide">✍️ Modo autora</span></div></div><div class="police-badge">🩺🇵🇾</div></div><div class="clinical-alert"><b>⚕️ Alcance y seguridad</b><br>Curso educativo de comunicación lingüística. No sustituye evaluación clínica, protocolos de urgencia, consentimiento informado ni intérprete profesional. Las expresiones se enseñan con contexto, respeto cultural y criterios actuales de comunicación segura.</div><div class="module-card medical-module"><div class="module-head"><small>MÓDULO 1 · ENTREVISTA CLÍNICA INICIAL</small><h3>Ñomongeta ñepyrũ: entrevista clínica inicial</h3><p>Saludos, identificación, antecedentes, enfermedad actual, síntomas y examen general.</p></div><div class="police-lessons" id="medicalUnits"></div></div><div class="module-card medical-module"><div class="module-head"><small>MÓDULO 2 · ESPECIALIDADES I</small><h3>Ñangareko poravopyre: comunicación por especialidades</h3><p>Oncología, cardiología, dermatología, mordeduras, intoxicaciones y salud sexual.</p></div><div class="police-lessons" id="medicalUnits2"></div></div><div class="module-card medical-module"><div class="module-head"><small>MÓDULO 3 · ESPECIALIDADES II</small><h3>Ñangareko tekotevẽva: comunicación clínica integral</h3><p>Gastroenterología, geriatría, ginecoobstetricia, hematología e infectología.</p></div><div class="police-lessons" id="medicalUnits3"></div></div><div class="module-card medical-module"><div class="module-head"><small>MÓDULO 4 · ESPECIALIDADES III</small><h3>Ñangareko pypukuvéva: evaluación por sistemas</h3><p>Nefrología y urología, neumología, neurología, salud mental y nutrición.</p></div><div class="police-lessons" id="medicalUnits4"></div></div><div class="medical-roadmap"><div><b>5 · Especialidades IV</b>Oftalmología, ORL, pediatría, sexología y traumatología.</div><div><b>6 · Fonética clínica</b>Sonidos, nasalidad y pronunciación segura.</div><div><b>7 · Gramática aplicada I</b>Pronombres, interrogación, negación y tiempo.</div><div><b>8 · Gramática aplicada II</b>Verbos, partículas y órdenes respetuosas.</div><div><b>9 · Léxico por sistemas</b>Anatomía, síntomas, enfermedades y tratamientos.</div><div><b>10 · Diccionario clínico activo</b>De reconocer palabras a construir preguntas.</div><div><b>11 · Consultas simuladas</b>Casos completos y toma de decisiones comunicativas.</div><div><b>12 · Evaluación final</b>Estaciones clínicas, examen acumulativo y repaso.</div></div><div class="source-note"><b>Proyecto educativo independiente:</b> Guaraní con Ali no pertenece, representa ni está afiliado a ninguna universidad, facultad, hospital o institución sanitaria. Este curso enseña comunicación lingüística y no sustituye formación, protocolos ni criterio profesional.</div></div></section>
   <section id="medicalLesson" class="hide"><div class="shell lesson-wrap"><div class="lesson-top"><button class="back" id="medicalBack">←</button><div class="progress"><i id="medicalProgress"></i></div><span class="lesson-label" id="medicalLessonLabel"></span></div><div class="lesson-card" id="medicalLessonBody"></div></div></section>
-  <section id="lesson" class="hide"><div class="shell lesson-wrap"><div class="lesson-top"><button class="back" id="back">←</button><div class="progress"><i id="lessonProgress"></i></div><span class="lesson-label" id="lessonLabel"></span></div><div class="lesson-card" id="lessonBody"></div></div></section>
+  <section id="lesson" class="hide"><div class="shell lesson-wrap"><div class="lesson-top"><button class="back" id="back">←</button><div class="progress"><i id="lessonProgress"></i></div><span class="lesson-label" id="lessonLabel"></span></div><div class="lesson-card" id="lessonBody"></div><div class="nalvi-exercise-support"><button class="mini-btn" id="nalviExerciseRetry" type="button">Reintentar pregunta</button><button class="mini-btn" id="nalviExerciseReport" type="button">Reportar un problema</button></div></div></section>
   <section id="sounds" class="hide sounds-page"><div class="shell"><div class="page-head"><span class="tag">🔊 DICCIONARIO SONORO</span><h2>Escucha palabras en guaraní</h2><p>Busca una palabra y escucha la pronunciación de la Profe Ali.</p></div><div class="sound-search-card"><label for="soundSearch">¿Qué palabra quieres escuchar?</label><div class="sound-search-box"><input id="soundSearch" type="search" autocomplete="off" placeholder="Ej.: aguyje, maitei, mba'éichapa…"></div><p class="sound-help">No importa si no escribes exactamente igual: te mostraremos las palabras más parecidas.</p></div><div class="sound-results" id="soundResults" aria-live="polite"></div></div></section>
   <section id="institutional" class="hide institutional"><div class="shell"><div class="staff-hero"><span class="tag">🏫 GESTIÓN ACADÉMICA</span><h2>Centro institucional</h2><p>Seguimiento de alumnos, estadísticas, grupos, tareas, reportes y certificados.</p></div><div class="staff-tabs"><button class="staff-tab active" data-staff-tab="teacher">👩‍🏫 Panel del profesor</button><button class="staff-tab role-hidden" id="adminTab" data-staff-tab="admin">🛡️ Panel del administrador</button></div><div class="staff-role-badge" id="staffRoleBadge">Área privada</div><div class="staff-message" id="staffStatus">Verificando tu acceso…</div><div class="staff-pane" id="teacherPane"><div class="staff-kpis"><div class="staff-kpi"><b id="staffStudents">0</b><small>Alumnos</small></div><div class="staff-kpi"><b id="staffAverage">0%</b><small>Progreso promedio</small></div><div class="staff-kpi"><b id="staffGroups">0</b><small>Grupos o cursos</small></div><div class="staff-kpi"><b id="staffTasks">0</b><small>Tareas asignadas</small></div></div><div class="staff-card"><h3>Progreso de cada alumno</h3><p class="staff-card-intro">Aquí ves qué porcentaje completó cada alumno en cada programa. Los datos se actualizan cuando el alumno inicia sesión y avanza en una lección.</p><div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Alumno</th><th>General</th><th>Policía</th><th>Medicina</th><th>Juego</th><th>XP</th><th>Última actividad</th></tr></thead><tbody id="studentRows"></tbody></table></div></div><div class="staff-grid"><div class="staff-card"><h3>Crear un curso o grupo</h3><p class="staff-card-intro">Escribe un nombre identificable, elige el programa que estudiará el grupo y créalo. Después podrás seleccionarlo al asignar tareas.</p><form class="staff-form" id="groupForm"><label for="groupName">Nombre del curso o grupo</label><input id="groupName" placeholder="Ej.: Guaraní inicial · Grupo A" required><label for="groupCourse">Programa de aprendizaje</label><select id="groupCourse"><option>Guaraní general</option><option>Ingreso a la Policía</option><option>Guaraní para Medicina</option><option>Jugar</option></select><button class="btn" type="submit">Crear curso o grupo</button></form><div class="staff-list" id="groupList"></div></div><div class="staff-card"><h3>Asignar una tarea</h3><p class="staff-card-intro">La tarea se vincula a uno de tus grupos. Indica qué deben hacer los alumnos y la fecha límite.</p><form class="staff-form" id="taskForm"><label for="taskTitle">Título</label><input id="taskTitle" placeholder="Ej.: Completar la unidad 1" required><label for="taskGroup">Grupo que recibirá la tarea</label><select id="taskGroup" required><option value="">Selecciona un grupo</option></select><label for="taskDue">Fecha de entrega</label><input id="taskDue" type="date" required><label for="taskNotes">Indicaciones</label><textarea id="taskNotes" placeholder="Explica claramente qué deben completar"></textarea><button class="btn" type="submit">Asignar tarea</button></form><div class="staff-list" id="taskList"></div></div></div></div><div class="staff-pane hide" id="adminPane"><div class="staff-grid"><div class="staff-card"><h3>Estadísticas de aprendizaje</h3><p class="staff-card-intro">Resumen general para entender participación, avance y actividad de todos los alumnos.</p><div id="learningStats" class="staff-list"></div><div class="staff-actions"><button class="btn" id="downloadReport">⬇️ Descargar reporte CSV</button></div></div><div class="staff-card"><h3>Emitir certificado</h3><p class="staff-card-intro">Selecciona al alumno y el programa. Se registrará la emisión y se descargará un certificado imprimible.</p><form class="staff-form" id="certificateForm"><select id="certificateStudent" required><option value="">Selecciona un alumno</option></select><select id="certificateCourse"><option>Guaraní general</option><option>Ingreso a la Policía</option><option>Guaraní para Medicina</option><option>Jugar</option></select><input id="certificateHours" type="number" min="1" value="20" placeholder="Carga horaria"><button class="btn" type="submit">Emitir y descargar certificado</button></form><div class="staff-list" id="certificateList"></div></div></div><div class="staff-card"><h3>Autorizar profesores</h3><p class="staff-card-intro">Agrega el correo de una persona para darle acceso únicamente al Panel del profesor. No podrá ver este panel administrativo.</p><form class="staff-form" id="teacherForm"><label for="teacherEmail">Correo del profesor</label><input id="teacherEmail" type="email" placeholder="profesor@correo.com" required><label for="teacherName">Nombre del profesor</label><input id="teacherName" placeholder="Nombre y apellido" required><button class="btn" type="submit">Autorizar profesor</button></form><div class="staff-list" id="teacherList"></div></div></div></div></section>
   <section id="practice" class="hide learning-hub"><div class="shell"><div class="feature-hero"><span class="tag">🎯 CENTRO DE PRÁCTICA</span><h2>Practica guaraní</h2></div><div class="practice-overview"><div class="practice-kpi"><b id="practiceCorrect">0</b><small>Correctas</small></div><div class="practice-kpi"><b id="practiceErrors">0</b><small>Por reforzar</small></div><div class="practice-kpi"><b id="practiceMastery">0%</b><small>Dominio</small></div><div class="practice-kpi"><b>7</b><small>Áreas evaluadas</small></div></div><div class="practice-tabs" role="tablist"><button class="practice-tab active" data-practice="listen">🎧 Escuchar</button><button class="practice-tab" data-practice="read">📖 Comprender</button><button class="practice-tab" data-practice="write">✍️ Escribir</button><button class="practice-tab" data-practice="speak">🎙️ Hablar</button></div><div class="practice-panel" id="practicePanel"></div></div></section>
@@ -602,6 +603,19 @@ footer{padding:28px 15px 110px}footer>br,footer #buildVersion{display:none!impor
   <section id="videos" class="hide"><div class="shell"><div class="page-head"><span class="tag">VIDEOS DE LA PROFE ALI</span><h2>Aprende con situaciones reales</h2><p>Refuerza cada tema con las explicaciones y curiosidades de Ali.</p></div><div class="reels-gallery" id="reelsGallery"></div><div class="insta-cta"><h3>¿Quieres ver más?</h3><p>Sigue a @aliexplora para recibir nuevas lecciones y curiosidades.</p><a class="btn instagram" href="https://www.instagram.com/aliexplora/" target="_blank" rel="noopener">📸 Seguir en Instagram</a></div></div></section>
   <section id="suggestions" class="hide"><div class="shell"><div class="page-head"><span class="tag">CONSTRUYAMOS JUNTOS</span><h2>¿Cómo podemos mejorar?</h2><p>Tu idea puede convertirse en la próxima función o lección.</p></div><form class="suggest-card" action="https://formsubmit.co/Aliciaduartefretes@gmail.com" method="POST"><input type="hidden" name="_subject" value="Nueva sugerencia para Guaraní con Ali"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://aliciaduartefretes.github.io/?sugerencia=enviada"><input type="text" name="_honey" style="display:none"><div class="form-row"><div><label for="visitorName">Nombre</label><input id="visitorName" name="Nombre" placeholder="¿Cómo te llamas?" required></div><div><label for="visitorEmail">Correo (opcional)</label><input id="visitorEmail" type="email" name="Correo" placeholder="Para poder responderte"></div></div><label for="ideaType">¿Qué quieres sugerir?</label><select id="ideaType" name="Tipo"><option>Nueva lección</option><option>Corrección de guaraní</option><option>Mejora de la página</option><option>Problema técnico</option><option>Accesibilidad</option><option>Otra idea</option></select><label for="idea">Cuéntanos tu idea</label><textarea id="idea" name="Sugerencia" placeholder="Escribe aquí tu sugerencia…" required></textarea><button class="btn" type="submit">Enviar sugerencia ✨</button><p><small>La sugerencia llegará directamente al correo de la Profe Ali.</small></p></form></div></section>
 </main>
+<dialog class="nalvi-exercise-report" id="nalviExerciseReportDialog" aria-labelledby="nalviExerciseReportTitle">
+  <form method="dialog">
+    <h2 id="nalviExerciseReportTitle">Reportar un problema</h2>
+    <p id="nalviExerciseReportHelp"></p>
+    <textarea id="nalviExerciseReportDetails" aria-labelledby="nalviExerciseReportTitle" rows="8" readonly></textarea>
+    <div class="nalvi-exercise-report-actions">
+      <a class="btn" id="nalviExerciseReportEmail">Abrir correo</a>
+      <button class="mini-btn" id="nalviExerciseReportCopy" type="button">Copiar diagnóstico</button>
+      <button class="mini-btn" id="nalviExerciseReportClose" autofocus>Cerrar</button>
+    </div>
+    <p id="nalviExerciseReportStatus" role="status"></p>
+  </form>
+</dialog>
 <dialog class="nalvi-live-dialog" id="nalviLiveCourseDialog" aria-labelledby="nalviLiveCourseTitle">
   <div class="nalvi-live-dialog-shell">
     <button class="nalvi-live-close" type="button" data-live-course-close aria-label="Cerrar">×</button>
@@ -938,6 +952,11 @@ onAuthStateChanged(auth,async user=>{
   let generalEvidenceUnit=-1;
   const generalIndependentEvidenceIds=new Set();
   let generalCompletionAuthorized=false,lastGeneralProgression=null,lastGeneralActivity=null;
+  const generalExerciseBody=()=>$("#lessonBody");
+  const cancelGeneralExerciseWork=()=>{
+    clearTimeout(window.__nalviGeneralAdvanceTimer);
+    window.NALVI_INTERVENTION?.cancelForTarget?.(generalExerciseBody());
+  };
   const startGeneralQueue=()=>{generalQueue=quizData(unit).map((_,i)=>i);generalQueuePos=0;generalQueueUnit=unit;step=0;checked=false;selected=""};
   const generalActivityFor=(sourceIndex,q)=>{
     const migrated=(window.KUAA_GENERAL_ACTIVITY_DATA?.activities||[]).find(item=>item.legacy?.unit===unit&&item.legacy?.question===sourceIndex);
@@ -991,13 +1010,17 @@ onAuthStateChanged(auth,async user=>{
   };
   const generalStudyWithQueue=renderStudy;
   renderStudy=function(){
+    cancelGeneralExerciseWork();
+    const body=generalExerciseBody();
+    if(body)delete body.dataset.exerciseStage;
     generalStudyWithQueue();
     const begin=$("#beginQuiz");
     if(begin)begin.onclick=()=>{phase="quiz";resetGeneralObjectiveEvidence();startGeneralQueue();renderQuiz()};
   };
   renderQuiz=function(){
     const questions=quizData(unit);
-    const lessonBody=$("#lessonBody");
+    const lessonBody=generalExerciseBody();
+    cancelGeneralExerciseWork();
     if(lessonBody){
       delete lessonBody.dataset.nalviActiveActivityId;
       delete lessonBody.dataset.nalviActiveActivityFingerprint;
@@ -1006,20 +1029,39 @@ onAuthStateChanged(auth,async user=>{
     const sourceIndex=generalQueue[generalQueuePos],q=questions[sourceIndex];
     if(!q){finish();return}
     step=sourceIndex;checked=false;selected="";
+    const activity=generalActivityFor(sourceIndex,q);
+    lessonBody.dataset.exerciseStage="question";
+    lessonBody.dataset.exerciseQuestion=String(sourceIndex+1);
+    lessonBody.dataset.exerciseObjective=activity.learningObjectiveId||"";
+    lessonBody.dataset.exerciseActivity=activity.id||"";
+    lessonBody.dataset.exerciseLesson=title(unit);
     const progress=Math.min(96,35+((generalQueuePos+1)/Math.max(generalQueue.length,1))*61);
     $("#lessonProgress").style.width=`${progress}%`;
     $("#lessonLabel").textContent=UI[lang].practice;
     $("#lessonBody").innerHTML=`<div class="quiz"><small>${title(unit)}</small><h3>${q[0]}</h3><div class="answers">${q[2].map(a=>`<button class="answer" data-a="${a}">${a}</button>`).join("")}</div><div id="feedback"></div><div class="quiz-actions"><button class="btn" id="check" disabled>${UI[lang].check}</button></div></div>`;
     document.querySelectorAll("#lessonBody .answer").forEach(b=>b.onclick=()=>{if(checked)return;document.querySelectorAll("#lessonBody .answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");selected=b.dataset.a;$("#check").disabled=false});
-    $("#check").onclick=checkAnswer;
+    $("#check").onclick=()=>checkAnswer();
   };
   checkAnswer=function(precomputedProgression=null,{fromDynamicActivity=false}={}){
-    const sourceIndex=generalQueue[generalQueuePos],q=quizData(unit)[sourceIndex],button=$("#check");
+    const sourceIndex=generalQueue[generalQueuePos],q=quizData(unit)[sourceIndex],button=$("#check"),body=generalExerciseBody();
     if(!q||!button||button.dataset.processing==="true")return;
     button.dataset.processing="true";button.disabled=true;
     const ok=selected===q[1];checked=true;
     const activity=generalActivityFor(sourceIndex,q);
-    const progression=precomputedProgression||window.NALVI_PROGRESSION?.evaluateActivityResult({activity,result:{value:selected,correct:ok,responseTime:0},uiLocale:lang,atObjectiveBoundary:false})||{decision:ok?"CONTINUE_PRACTICE":"BLOCK_AND_INTERVENE",canAdvance:ok,canComplete:false};
+    let progression=precomputedProgression;
+    if(!progression){
+      try{
+        progression=window.NALVI_PROGRESSION?.evaluateActivityResult({activity,result:{value:selected,correct:ok,responseTime:0},uiLocale:lang,atObjectiveBoundary:false});
+      }catch(error){
+        console.warn("[NALVI] No se pudo registrar la respuesta.",error);
+        body.dataset.exerciseStage="check-error";
+        const feedback=$("#feedback");
+        feedback.className="feedback no";
+        feedback.textContent=window.NALVI_EXERCISE_SUPPORT?.copy(lang).checkError||"No pudimos comprobar tu respuesta. Reintenta la pregunta.";
+        return;
+      }
+    }
+    progression||={decision:ok?"CONTINUE_PRACTICE":"BLOCK_AND_INTERVENE",canAdvance:ok,canComplete:false};
     lastGeneralProgression=progression;lastGeneralActivity=activity;
     const fb=$("#feedback");fb.className=`feedback ${ok?"ok":"no"} reaction-pop`;fb.textContent=ok?UI[lang].correct:UI[lang].wrong;
     playReaction(ok?"correct":"wrong");animateExerciseReaction(ok,$("#lessonBody"));
@@ -1035,22 +1077,27 @@ onAuthStateChanged(auth,async user=>{
       state.lives=Math.max(0,state.lives-1);
     }
     if(!ok){
-      clearTimeout(window.__nalviGeneralAdvanceTimer);
+      body.dataset.exerciseStage="reinforcement-loading";
       button.hidden=true;button.onclick=null;
       if(!fromDynamicActivity)window.dispatchEvent(new CustomEvent("nalvi:legacy-answer-scored",{detail:{activity,result:{value:selected,correct:false},progression,uiLocale:lang,scoredLocally:true,canScoreWithoutAI:true,target:"#lessonBody"}}));
+      clearTimeout(window.__nalviGeneralAdvanceTimer);
       window.__nalviGeneralAdvanceTimer=setTimeout(()=>{
-        // El tutor normalmente reemplaza #lessonBody en menos de un segundo.
-        // Si el módulo no cargó o quedó esperando una red lenta, el botón
-        // original seguiría conectado y oculto. Restauramos práctica local.
-        if(!document.body.contains(button)||button.hidden!==true||button.dataset.processing!=="true")return;
-        console.warn("[NALVI] La intervención tardó demasiado; se restauró una práctica segura.");
+        if(body.dataset.exerciseStage!=="reinforcement-loading"||$("#lesson").classList.contains("hide"))return;
+        cancelGeneralExerciseWork();
+        body.dataset.exerciseStage="reinforcement-timeout";
+        const message=window.NALVI_EXERCISE_SUPPORT?.copy(lang).timeout||"El refuerzo tardó demasiado. Podés reintentar esta pregunta.";
+        const feedback=document.createElement("p");
+        feedback.className="feedback no";
+        feedback.setAttribute("role","status");
+        feedback.textContent=message;
+        body.replaceChildren(feedback);
         try{window.courseAnalytics?.("lesson_watchdog_recovered",{courseId:"general",activityId:activity.id})}catch{}
         window.dispatchEvent(new CustomEvent("nalvi:lesson-watchdog-recovered",{detail:{courseId:"general",activityId:activity.id}}));
-        checked=false;selected="";restartGeneralPractice(sourceIndex);
       },8000);
       save();
       return;
     }
+    body.dataset.exerciseStage="next";
     button.dataset.processing="false";button.disabled=false;button.hidden=false;button.textContent=UI[lang].next;
     button.onclick=()=>{
       // Este botón solo se crea después de una respuesta correcta. Aunque la
@@ -1059,6 +1106,7 @@ onAuthStateChanged(auth,async user=>{
       // compuerta de objetivo situada más abajo.
       if(button.dataset.processing==="true")return;
       button.dataset.processing="true";button.disabled=true;
+      const previousPosition=generalQueuePos;
       try{
         if(window.NALVI_INTERVENTION?.consumeDueRetest?.("#lessonBody"))return;
         generalQueuePos++;
@@ -1067,15 +1115,26 @@ onAuthStateChanged(auth,async user=>{
         if(completeGeneralObjectiveIfEligible(activity,progression))return;
         restartGeneralPractice(sourceIndex);
       }catch(error){
-        console.warn("[NALVI] No se pudo continuar; se restaura una práctica segura.",error);
-        button.dataset.processing="false";button.disabled=false;
-        restartGeneralPractice(sourceIndex);
+        console.warn("[NALVI] No se pudo continuar.",error);
+        generalQueuePos=previousPosition;
+        body.dataset.exerciseStage="next-error";
+        const feedback=$("#feedback");
+        if(feedback){
+          feedback.className="feedback no";
+          feedback.textContent=window.NALVI_EXERCISE_SUPPORT?.copy(lang).checkError||"No pudimos continuar. Reintenta la pregunta.";
+        }
       }
     };
   };
+  $("#nalviExerciseRetry").onclick=()=>{
+    if(phase!=="quiz")return;
+    renderQuiz();
+    const prompt=generalExerciseBody().querySelector("h3");
+    if(prompt){prompt.tabIndex=-1;prompt.focus()}
+  };
   window.addEventListener("nalvi:resume-objective-practice",event=>{
     if(event.detail?.courseId&&event.detail.courseId!=="general")return;
-    if(phase!=="quiz")return;
+    if(phase!=="quiz"||$("#lesson").classList.contains("hide"))return;
     if(event.detail?.spacedRetestCompleted===true&&event.detail?.sourceActivityId){
       if(generalEvidenceUnit!==unit)resetGeneralObjectiveEvidence();
       generalIndependentEvidenceIds.add(String(event.detail.sourceActivityId));
@@ -1095,12 +1154,14 @@ onAuthStateChanged(auth,async user=>{
   });
   window.addEventListener("nalvi:retry-objective-practice",event=>{
     if(event.detail?.courseId&&event.detail.courseId!=="general")return;
-    if(phase!=="quiz")return;
+    if(phase!=="quiz"||$("#lesson").classList.contains("hide"))return;
     clearTimeout(window.__nalviGeneralAdvanceTimer);
     checked=false;selected="";renderQuiz();save();
   });
   renderGeneralFinishedScreen=function(){
     const body=$("#lessonBody");if(!body)return;const hasNext=unit+1<U.length;
+    cancelGeneralExerciseWork();
+    delete body.dataset.exerciseStage;
     $("#lessonProgress").style.width="100%";$("#lessonLabel").textContent=UI[lang].finish;
     body.innerHTML=`<div class="finished"><div class="cup">🏆</div><h2>${UI[lang].finish}</h2><p>${UI[lang].earned} ⭐</p><button class="btn" id="return">${hasNext?"Continuar →":UI[lang].return}</button></div>`;
     $("#return").onclick=()=>{if(hasNext){window.NALVI_PROGRESSION?.diagnostic?.("NEXT_OBJECTIVE_UNLOCKED",{activityId:lastGeneralActivity?.id,conceptId:lastGeneralActivity?.conceptId||lastGeneralActivity?.conceptIds?.[0],correct:true,progressionDecision:"COMPLETE_OBJECTIVE"});unit++;phase="study";generalQueue=[];renderStudy();window.scrollTo(0,0)}else{renderUnits();show("course",true);window.scrollTo(0,0)}};
@@ -4011,13 +4072,14 @@ try{
 <script src="assets/js/kuaa-general-activities.js?v=NALVI-GENERAL-ACTIVITIES-3"></script>
 <script src="assets/js/nalvi-guarani-general-route.js?v=NALVI-GG-CURRICULUM-VERBS-1"></script>
 <script src="assets/js/kuaa-activity-renderer.js?v=NALVI-PRE8C-PROGRESSION-4"></script>
+<script src="assets/js/nalvi-exercise-support.js?v=1"></script>
 <script type="module" src="assets/js/nalvi-answer-evaluator.mjs?v=NALVI-ANSWER-EVALUATOR-1"></script>
   <script type="module" src="assets/js/nalvi-progression-client.mjs?v=NALVI-PRE8C-PROGRESSION-CLIENT-3"></script>
 <script src="assets/js/nalvi-reinforcement-client.js"></script>
 <script src="assets/js/nalvi-recorded-audio.js?v=NALVI-AUDIO-5"></script>
 <script src="assets/js/nalvi-audio-affordances.js?v=NALVI-AUDIO-AFFORDANCES-3"></script>
   <script type="module" src="assets/js/nalvi-activity-catalog-renderer.mjs?v=NALVI-CATALOG-RENDERER-6"></script>
-  <script type="module" src="assets/js/nalvi-intervention-client.mjs?v=NALVI-TUTOR-CLIENT-CATALOG-15"></script>
+  <script type="module" src="assets/js/nalvi-intervention-client.mjs?v=NALVI-TUTOR-CLIENT-CATALOG-16"></script>
 <script src="assets/js/nalvi-ui.js?v=NALVI-UI-2"></script>
 <script src="assets/js/nalvi-general-route-ui.js"></script>
 <script src="assets/js/nalvi-community-service.js?v=NALVI-COMMUNITY-SERVICE-17"></script>
