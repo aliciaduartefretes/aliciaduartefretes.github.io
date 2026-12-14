@@ -13,9 +13,26 @@
     #nalviBoot .nalvi-boot-mark{display:flex;gap:7px}
     #nalviBoot .nalvi-boot-mark i{width:8px;height:8px;border-radius:50%;background:#4653b8;animation:nalviCriticalPulse 900ms ease-in-out infinite alternate}
     #nalviBoot .nalvi-boot-mark i:nth-child(2){animation-delay:150ms}#nalviBoot .nalvi-boot-mark i:nth-child(3){animation-delay:300ms}
+    #nalviBoot .nalvi-boot-flor{display:none}
+    html[data-nalvi-holiday="navidad"] #nalviBoot .nalvi-boot-mark{display:none}
+    html[data-nalvi-holiday="navidad"] #nalviBoot .nalvi-boot-flor{display:block;position:relative;width:104px;height:64px}
+    #nalviBoot .nalvi-boot-flor::before{content:"";position:absolute;inset:4px 15px 0;border-radius:50%;background:radial-gradient(ellipse,#fff3ce,transparent 70%)}
+    #nalviBoot .nalvi-boot-flor-stems{position:absolute;inset:0;transform-origin:50% 95%;animation:nalviFlorOpen 700ms ease-out both}
+    #nalviBoot .nalvi-boot-flor-stems i{position:absolute;bottom:4px;left:50%;width:10px;height:var(--height);transform-origin:1px 100%;transform:rotate(var(--angle));border-left:2px solid #887444;border-radius:65% 48% 0 0;background:radial-gradient(ellipse at 50% 50%,#ffedac 22%,#cf963b 48%,transparent 62%) 1px 1px/7px 7px repeat-y;clip-path:polygon(50% 0,100% 47%,20% 100%,0 100%,0 26%)}
+    #nalviBoot .nalvi-boot-flor-stems i:nth-child(1){--angle:-48deg;--height:39px}
+    #nalviBoot .nalvi-boot-flor-stems i:nth-child(2){--angle:-23deg;--height:49px}
+    #nalviBoot .nalvi-boot-flor-stems i:nth-child(3){--angle:1deg;--height:54px}
+    #nalviBoot .nalvi-boot-flor-stems i:nth-child(4){--angle:24deg;--height:46px}
+    #nalviBoot .nalvi-boot-flor-stems i:nth-child(5){--angle:48deg;--height:34px}
+    #nalviBoot .nalvi-boot-flor-lights i{position:absolute;top:var(--top);left:var(--left);width:10px;height:10px;background:#b87417;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:nalviFlorLight 1100ms ease-in-out both;animation-delay:var(--delay)}
+    #nalviBoot .nalvi-boot-flor-lights i:nth-child(1){--top:22px;--left:9px;--delay:140ms}
+    #nalviBoot .nalvi-boot-flor-lights i:nth-child(2){--top:0px;--left:72px;--delay:250ms}
+    #nalviBoot .nalvi-boot-flor-lights i:nth-child(3){--top:27px;--left:87px;--delay:360ms}
     html:not([data-nalvi-boot="booting"]) #nalviBoot,#nalviBoot[aria-hidden="true"]{display:none!important}
     @keyframes nalviCriticalPulse{from{opacity:.35;transform:translateY(2px)}to{opacity:1;transform:translateY(-2px)}}
-    @media(prefers-reduced-motion:reduce){#nalviBoot .nalvi-boot-mark i{animation:none}}
+    @keyframes nalviFlorOpen{from{opacity:.5;transform:scaleX(.42) scaleY(.86)}to{opacity:1;transform:scale(1)}}
+    @keyframes nalviFlorLight{0%{opacity:.15;transform:scale(.55)}55%{opacity:1;transform:scale(1.18)}100%{opacity:.8;transform:scale(1)}}
+    @media(prefers-reduced-motion:reduce){#nalviBoot .nalvi-boot-mark i,#nalviBoot .nalvi-boot-flor-stems,#nalviBoot .nalvi-boot-flor-lights i{animation:none}}
   </style>
   <meta name="guarani-con-ali-build" content="NALVI-PASO-2B-DESIGN-SYSTEM">
   <meta name="nalvi-design-system" content="NALVI-DS-1.0">
@@ -62,7 +79,14 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <script>
-    window.GCA_BUILD="GCA-93";
+    window.GCA_BUILD="GCA-94";
+    (() => {
+      const today = new Date();
+      const month = today.getMonth();
+      if (month === 11 || (month === 0 && today.getDate() <= 6)) {
+        document.documentElement.dataset.nalviHoliday = "navidad";
+      }
+    })();
     if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(items=>items.forEach(item=>item.unregister())).catch(()=>{});}
     if("caches" in window){caches.keys().then(keys=>Promise.all(keys.map(key=>caches.delete(key)))).catch(()=>{});}
   </script>
@@ -525,7 +549,18 @@ footer{padding:28px 15px 110px}footer>br,footer #buildVersion{display:none!impor
 <link rel="stylesheet" href="assets/css/nalvi-accessibility.css?v=NALVI-ACCESSIBILITY-1">
 <link rel="stylesheet" href="assets/css/nalvi-premium-academy.css?v=NALVI-PREMIUM-ACADEMY-8">
 <link rel="stylesheet" href="assets/css/nalvi-live-courses.css?v=NALVI-LIVE-COURSES-3"></head>
-<body aria-busy="true"><div id="nalviBoot" class="nalvi-boot" role="status" aria-live="polite" aria-label="Cargando NALVI"><div class="nalvi-boot-card"><strong>NALVI</strong><span class="nalvi-boot-mark" aria-hidden="true"><i></i><i></i><i></i></span><small id="nalviBootCopy">Preparando tu experiencia…</small></div></div>
+<body aria-busy="true">
+<div id="nalviBoot" class="nalvi-boot" role="status" aria-live="polite" aria-label="Cargando NALVI">
+  <div class="nalvi-boot-card">
+    <strong>NALVI</strong>
+    <span class="nalvi-boot-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="nalvi-boot-flor" aria-hidden="true">
+      <span class="nalvi-boot-flor-stems"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="nalvi-boot-flor-lights"><i></i><i></i><i></i></span>
+    </span>
+    <small id="nalviBootCopy">Preparando tu experiencia…</small>
+  </div>
+</div>
 <header><nav class="shell"><div class="brand" aria-label="NALVI"><strong>NALVI</strong><small>Lenguas vivas</small></div><div class="header-tools"><label class="header-lang" aria-label="Idioma nativo"><span>◎</span><select id="headerLang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option><option value="it">Italiano</option><option value="de">Deutsch</option></select></label></div><div class="stats"><span class="pill">🔥 <b>1</b></span><span class="pill">💚 <b id="lives">5</b></span><span class="pill">⭐ <b id="xp">0</b> XP</span><button class="account-btn" id="accountBtn"><span id="accountIcon">👤</span><span class="account-name" id="accountName">Guardar progreso</span></button></div></nav></header>
 <aside class="play-store-promo" id="playStorePromo" aria-label="Aplicación de NALVI en Google Play">
   <div class="shell play-store-promo-inner">
